@@ -214,7 +214,7 @@
     {
       "name": "market_index_candles",
       "columns": [
-        {"name": "symbol", "type": "varchar(24)", "nullable": false, "references": {"table": "market_indices", "column": "symbol"}},
+        {"name": "symbol", "type": "varchar(24)", "nullable": false},
         {"name": "candle_at", "type": "datetime(3)", "nullable": false},
         {"name": "open_value", "type": "decimal(20,6)", "nullable": true},
         {"name": "high_value", "type": "decimal(20,6)", "nullable": true},
