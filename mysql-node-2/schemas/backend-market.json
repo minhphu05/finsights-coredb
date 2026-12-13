@@ -207,7 +207,9 @@
           "nullable": true
         }
       ],
-      "indexes": []
+      "indexes": [
+        {"columns": ["symbol"], "unique": true}
+      ]
     },
     {
       "name": "market_index_candles",
