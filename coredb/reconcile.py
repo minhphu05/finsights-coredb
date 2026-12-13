@@ -186,6 +186,7 @@ def _mysql_sync_users(conn: Any, manifest: dict[str, Any]) -> None:
     configured = manifest.get("users", [])
     desired = {(user["name"], user.get("host", "%")): user for user in configured}
     prefix = manifest["managed_user_prefix"]
+    managed_databases = {item["name"] for item in manifest.get("databases", [])}
     if manifest.get("drop_missing_users", True):
         existing = conn.exec_driver_sql("SELECT User, Host FROM mysql.user").all()
         for name, host in sorted(existing):
@@ -195,16 +196,22 @@ def _mysql_sync_users(conn: Any, manifest: dict[str, Any]) -> None:
 
     for (name, host), user in desired.items():
         password = _required_env(user["password_env"])
-        database = user["database"]
-        privileges = sorted({value.upper() for value in user.get("privileges", [])})
-        if not privileges or not set(privileges).issubset(MYSQL_PRIVILEGES):
-            raise ValueError(f"unsupported MySQL privileges for {name}")
         account = _mysql_account(name, host)
         password_literal = conn.connection.driver_connection.escape(password)
         conn.exec_driver_sql(f"CREATE USER IF NOT EXISTS {account} IDENTIFIED BY {password_literal} REQUIRE SSL")
         conn.exec_driver_sql(f"ALTER USER {account} IDENTIFIED BY {password_literal} REQUIRE SSL")
-        grant = ", ".join(privileges)
-        conn.exec_driver_sql(f"GRANT {grant} ON {_mysql_identifier(database)}.* TO {account}")
+        grants = user.get("database_privileges")
+        if not grants:
+            grants = [{"database": user["database"], "privileges": user.get("privileges", [])}]
+        for grant_spec in grants:
+            database = grant_spec["database"]
+            if database not in managed_databases:
+                raise ValueError(f"{name} references unmanaged MySQL database {database}")
+            privileges = sorted({value.upper() for value in grant_spec.get("privileges", [])})
+            if not privileges or not set(privileges).issubset(MYSQL_PRIVILEGES):
+                raise ValueError(f"unsupported MySQL privileges for {name} on {database}")
+            grant = ", ".join(privileges)
+            conn.exec_driver_sql(f"GRANT {grant} ON {_mysql_identifier(database)}.* TO {account}")
 
 
 def _mysql_apply(manifest: dict[str, Any]) -> None:

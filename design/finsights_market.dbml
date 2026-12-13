@@ -24,7 +24,7 @@ Table stock_quotes {
   volume bigint
   quoted_at datetime(3) [not null]
   Indexes {
-    (symbol, quoted_at)
+    (symbol, quoted_at) [unique]
   }
 }
 
@@ -51,6 +51,28 @@ Table market_indices {
   exchange varchar(20)
   volume bigint
   quoted_at datetime(3)
+}
+
+Table market_index_candles {
+  symbol varchar(24) [not null]
+  candle_at datetime(3) [not null]
+  open_value decimal(20,6)
+  high_value decimal(20,6)
+  low_value decimal(20,6)
+  close_value decimal(20,6)
+  change_value decimal(20,6)
+  change_percent decimal(12,6)
+  volume bigint
+  turnover decimal(30,2)
+  Indexes {
+    (symbol, candle_at) [unique]
+  }
+}
+
+Table market_projection_state {
+  projection_name varchar(80) [pk, not null]
+  last_news_synced_at datetime(3)
+  updated_at datetime(3) [not null, default: `CURRENT_TIMESTAMP`]
 }
 
 Table news_articles {
@@ -80,5 +102,6 @@ Table news_article_symbols {
 
 Ref: stock_quotes.symbol > instruments.symbol
 Ref: stock_candles.symbol > instruments.symbol
+Ref: market_index_candles.symbol > market_indices.symbol
 Ref: news_article_symbols.article_id > news_articles.id
 Ref: news_article_symbols.symbol > instruments.symbol

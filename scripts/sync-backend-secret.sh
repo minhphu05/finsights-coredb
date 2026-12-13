@@ -54,6 +54,7 @@ payload.chmod(0o600)
 
 pipeline_payload = Path(os.environ["COREDB_PIPELINE_SECRET_PAYLOAD"])
 pipeline_payload.write_text(json.dumps({
+    "MYSQL_MARKET_APP_PASSWORD": os.environ["MYSQL_MARKET_APP_PASSWORD"],
     "MYSQL_NEWS_APP_PASSWORD": os.environ["MYSQL_NEWS_APP_PASSWORD"],
     "MYSQL_SCRAPING_APP_PASSWORD": os.environ["MYSQL_SCRAPING_APP_PASSWORD"],
     **({"NEWS_EMBEDDING_API_KEY": os.environ["NEWS_EMBEDDING_API_KEY"]} if os.environ.get("NEWS_EMBEDDING_API_KEY") else {}),

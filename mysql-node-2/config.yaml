@@ -81,6 +81,16 @@ users:
     password_env: MYSQL_MARKET_APP_PASSWORD
     database: finsights_market
     privileges: [SELECT, INSERT, UPDATE, DELETE]
+  - name: finsights_market_publisher
+    host: "%"
+    password_env: MYSQL_MARKET_APP_PASSWORD
+    database_privileges:
+      - database: finsights_market
+        privileges: [SELECT, INSERT, UPDATE, DELETE]
+      - database: finsights_market_data
+        privileges: [SELECT]
+      - database: finsights_news
+        privileges: [SELECT]
   - name: finsights_market_data_app
     host: "%"
     password_env: MYSQL_SCRAPING_APP_PASSWORD

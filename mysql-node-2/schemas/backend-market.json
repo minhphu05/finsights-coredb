@@ -98,7 +98,7 @@
             "symbol",
             "quoted_at"
           ],
-          "unique": false
+          "unique": true
         }
       ]
     },
@@ -206,6 +206,33 @@
           "type": "datetime(3)",
           "nullable": true
         }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "market_index_candles",
+      "columns": [
+        {"name": "symbol", "type": "varchar(24)", "nullable": false, "references": {"table": "market_indices", "column": "symbol"}},
+        {"name": "candle_at", "type": "datetime(3)", "nullable": false},
+        {"name": "open_value", "type": "decimal(20,6)", "nullable": true},
+        {"name": "high_value", "type": "decimal(20,6)", "nullable": true},
+        {"name": "low_value", "type": "decimal(20,6)", "nullable": true},
+        {"name": "close_value", "type": "decimal(20,6)", "nullable": true},
+        {"name": "change_value", "type": "decimal(20,6)", "nullable": true},
+        {"name": "change_percent", "type": "decimal(12,6)", "nullable": true},
+        {"name": "volume", "type": "bigint", "nullable": true},
+        {"name": "turnover", "type": "decimal(30,2)", "nullable": true}
+      ],
+      "indexes": [
+        {"columns": ["symbol", "candle_at"], "unique": true}
+      ]
+    },
+    {
+      "name": "market_projection_state",
+      "columns": [
+        {"name": "projection_name", "type": "varchar(80)", "nullable": false, "primary_key": true},
+        {"name": "last_news_synced_at", "type": "datetime(3)", "nullable": true},
+        {"name": "updated_at", "type": "datetime(3)", "nullable": false, "default": "CURRENT_TIMESTAMP"}
       ],
       "indexes": []
     },
