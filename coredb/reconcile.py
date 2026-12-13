@@ -529,14 +529,35 @@ def _validate_target(manifest: dict[str, Any]) -> None:
         for user in configured_users:
             if not user["name"].startswith(user_prefix):
                 raise ValueError(f"managed MySQL user {user['name']!r} must start with {user_prefix!r}")
-            if user["database"] not in known_databases:
-                raise ValueError(f"MySQL user {user['name']!r} refers to an unmanaged database")
             if user.get("host", "%") != "%":
                 raise ValueError("this repo currently supports MySQL application accounts on host '%'")
             _required_env(user["password_env"])
-            privileges = {value.upper() for value in user.get("privileges", [])}
-            if not privileges or not privileges.issubset(MYSQL_PRIVILEGES):
-                raise ValueError(f"unsupported MySQL privileges for {user['name']}")
+            grants = user.get("database_privileges")
+            if grants:
+                if not isinstance(grants, list):
+                    raise ValueError(f"database_privileges for MySQL user {user['name']!r} must be a list")
+                granted_databases: set[str] = set()
+                for grant in grants:
+                    database = grant.get("database")
+                    if not isinstance(database, str) or database not in known_databases:
+                        raise ValueError(
+                            f"MySQL user {user['name']!r} refers to an unmanaged database {database!r}"
+                        )
+                    if database in granted_databases:
+                        raise ValueError(
+                            f"MySQL user {user['name']!r} has duplicate grants for database {database!r}"
+                        )
+                    granted_databases.add(database)
+                    privileges = {value.upper() for value in grant.get("privileges", [])}
+                    if not privileges or not privileges.issubset(MYSQL_PRIVILEGES):
+                        raise ValueError(f"unsupported MySQL privileges for {user['name']} on {database}")
+            else:
+                database = user.get("database")
+                if not isinstance(database, str) or database not in known_databases:
+                    raise ValueError(f"MySQL user {user['name']!r} refers to an unmanaged database")
+                privileges = {value.upper() for value in user.get("privileges", [])}
+                if not privileges or not privileges.issubset(MYSQL_PRIVILEGES):
+                    raise ValueError(f"unsupported MySQL privileges for {user['name']}")
     elif manifest["engine"] == "postgresql":
         configured_user_names = {user["name"] for user in configured_users}
         if len(configured_user_names) != len(configured_users):
