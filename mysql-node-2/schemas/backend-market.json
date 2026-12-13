@@ -232,7 +232,7 @@
       "columns": [
         {"name": "projection_name", "type": "varchar(80)", "nullable": false, "primary_key": true},
         {"name": "last_news_synced_at", "type": "datetime(3)", "nullable": true},
-        {"name": "updated_at", "type": "datetime(3)", "nullable": false, "default": "CURRENT_TIMESTAMP"}
+        {"name": "updated_at", "type": "datetime(3)", "nullable": false, "default": "CURRENT_TIMESTAMP(3)"}
       ],
       "indexes": []
     },
