@@ -573,6 +573,44 @@
           "type": "boolean",
           "nullable": false,
           "default": true
+        },
+        {
+          "name": "family_code",
+          "type": "varchar(32)",
+          "nullable": true
+        },
+        {
+          "name": "index_kind",
+          "type": "varchar(24)",
+          "nullable": false,
+          "default": "price"
+        },
+        {
+          "name": "market_scope",
+          "type": "varchar(24)",
+          "nullable": true
+        },
+        {
+          "name": "methodology",
+          "type": "varchar(80)",
+          "nullable": true
+        },
+        {
+          "name": "methodology_url",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "is_total_return",
+          "type": "boolean",
+          "nullable": false,
+          "default": false
+        },
+        {
+          "name": "collection_status",
+          "type": "varchar(24)",
+          "nullable": false,
+          "default": "catalog_only"
         }
       ],
       "indexes": []
@@ -756,6 +794,78 @@
       "indexes": []
     },
     {
+      "name": "market_index_provider_codes",
+      "columns": [
+        {
+          "name": "provider_id",
+          "type": "bigint",
+          "nullable": false,
+          "primary_key": true,
+          "references": {
+            "table": "market_providers",
+            "column": "id"
+          }
+        },
+        {
+          "name": "provider_index_code",
+          "type": "varchar(80)",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "name": "index_id",
+          "type": "bigint",
+          "nullable": false,
+          "references": {
+            "table": "market_indices",
+            "column": "id"
+          }
+        },
+        {
+          "name": "provider_index_name",
+          "type": "varchar(200)",
+          "nullable": true
+        },
+        {
+          "name": "effective_from",
+          "type": "date",
+          "nullable": true
+        },
+        {
+          "name": "effective_to",
+          "type": "date",
+          "nullable": true
+        },
+        {
+          "name": "is_active",
+          "type": "boolean",
+          "nullable": false,
+          "default": true
+        },
+        {
+          "name": "metadata_json",
+          "type": "json",
+          "nullable": true
+        }
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "index_id",
+            "is_active"
+          ],
+          "unique": false
+        },
+        {
+          "columns": [
+            "effective_from",
+            "effective_to"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    {
       "name": "market_index_snapshots",
       "columns": [
         {
@@ -820,6 +930,81 @@
           "type": "datetime(3)",
           "nullable": false,
           "default": "CURRENT_TIMESTAMP(3)"
+        },
+        {
+          "name": "advances_count",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "unchanged_count",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "declines_count",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "ceiling_count",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "floor_count",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "total_constituents",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "total_trade_count",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "matched_volume",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "matched_value_vnd",
+          "type": "decimal(30,2)",
+          "nullable": true
+        },
+        {
+          "name": "put_through_volume",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "put_through_value_vnd",
+          "type": "decimal(30,2)",
+          "nullable": true
+        },
+        {
+          "name": "foreign_buy_volume",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "foreign_sell_volume",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "foreign_buy_value_vnd",
+          "type": "decimal(30,2)",
+          "nullable": true
+        },
+        {
+          "name": "foreign_sell_value_vnd",
+          "type": "decimal(30,2)",
+          "nullable": true
         }
       ],
       "indexes": [
@@ -910,6 +1095,108 @@
           "type": "datetime",
           "nullable": false,
           "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "previous_close_points",
+          "type": "decimal(20,6)",
+          "nullable": true
+        },
+        {
+          "name": "advances_count",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "unchanged_count",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "declines_count",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "ceiling_count",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "floor_count",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "total_constituents",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "total_trade_count",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "matched_volume",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "matched_value_vnd",
+          "type": "decimal(30,2)",
+          "nullable": true
+        },
+        {
+          "name": "put_through_volume",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "put_through_value_vnd",
+          "type": "decimal(30,2)",
+          "nullable": true
+        },
+        {
+          "name": "foreign_buy_volume",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "foreign_sell_volume",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "foreign_buy_value_vnd",
+          "type": "decimal(30,2)",
+          "nullable": true
+        },
+        {
+          "name": "foreign_sell_value_vnd",
+          "type": "decimal(30,2)",
+          "nullable": true
+        },
+        {
+          "name": "source_url",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "raw_fields_json",
+          "type": "json",
+          "nullable": true
+        },
+        {
+          "name": "data_quality",
+          "type": "varchar(24)",
+          "nullable": false,
+          "default": "source_reported"
+        },
+        {
+          "name": "is_final",
+          "type": "boolean",
+          "nullable": false,
+          "default": true
         }
       ],
       "indexes": [
@@ -932,6 +1219,91 @@
           "columns": [
             "trading_date",
             "index_id"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    {
+      "name": "market_index_metrics_daily",
+      "columns": [
+        {
+          "name": "index_id",
+          "type": "bigint",
+          "nullable": false,
+          "primary_key": true,
+          "references": {
+            "table": "market_indices",
+            "column": "id"
+          }
+        },
+        {
+          "name": "provider_id",
+          "type": "bigint",
+          "nullable": false,
+          "primary_key": true,
+          "references": {
+            "table": "market_providers",
+            "column": "id"
+          }
+        },
+        {
+          "name": "trading_date",
+          "type": "date",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "name": "metric_code",
+          "type": "varchar(64)",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "name": "metric_value",
+          "type": "decimal(30,8)",
+          "nullable": true
+        },
+        {
+          "name": "metric_unit",
+          "type": "varchar(24)",
+          "nullable": true
+        },
+        {
+          "name": "metric_origin",
+          "type": "varchar(16)",
+          "nullable": false,
+          "default": "source"
+        },
+        {
+          "name": "metric_label",
+          "type": "varchar(200)",
+          "nullable": true
+        },
+        {
+          "name": "metadata_json",
+          "type": "json",
+          "nullable": true
+        },
+        {
+          "name": "updated_at",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "metric_code",
+            "trading_date"
+          ],
+          "unique": false
+        },
+        {
+          "columns": [
+            "index_id",
+            "trading_date"
           ],
           "unique": false
         }

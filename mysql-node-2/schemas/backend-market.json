@@ -205,6 +205,26 @@
           "name": "quoted_at",
           "type": "datetime(3)",
           "nullable": true
+        },
+        {
+          "name": "family_code",
+          "type": "varchar(32)",
+          "nullable": true
+        },
+        {
+          "name": "index_kind",
+          "type": "varchar(24)",
+          "nullable": true
+        },
+        {
+          "name": "market_scope",
+          "type": "varchar(24)",
+          "nullable": true
+        },
+        {
+          "name": "collection_status",
+          "type": "varchar(24)",
+          "nullable": true
         }
       ],
       "indexes": [
@@ -223,7 +243,26 @@
         {"name": "change_value", "type": "decimal(20,6)", "nullable": true},
         {"name": "change_percent", "type": "decimal(12,6)", "nullable": true},
         {"name": "volume", "type": "bigint", "nullable": true},
-        {"name": "turnover", "type": "decimal(30,2)", "nullable": true}
+        {"name": "turnover", "type": "decimal(30,2)", "nullable": true},
+        {"name": "previous_close_points", "type": "decimal(20,6)", "nullable": true},
+        {"name": "advances_count", "type": "int", "nullable": true},
+        {"name": "unchanged_count", "type": "int", "nullable": true},
+        {"name": "declines_count", "type": "int", "nullable": true},
+        {"name": "ceiling_count", "type": "int", "nullable": true},
+        {"name": "floor_count", "type": "int", "nullable": true},
+        {"name": "total_constituents", "type": "int", "nullable": true},
+        {"name": "total_trade_count", "type": "bigint", "nullable": true},
+        {"name": "matched_volume", "type": "bigint", "nullable": true},
+        {"name": "matched_value_vnd", "type": "decimal(30,2)", "nullable": true},
+        {"name": "put_through_volume", "type": "bigint", "nullable": true},
+        {"name": "put_through_value_vnd", "type": "decimal(30,2)", "nullable": true},
+        {"name": "foreign_buy_volume", "type": "bigint", "nullable": true},
+        {"name": "foreign_sell_volume", "type": "bigint", "nullable": true},
+        {"name": "foreign_buy_value_vnd", "type": "decimal(30,2)", "nullable": true},
+        {"name": "foreign_sell_value_vnd", "type": "decimal(30,2)", "nullable": true},
+        {"name": "source_url", "type": "text", "nullable": true},
+        {"name": "data_quality", "type": "varchar(24)", "nullable": true},
+        {"name": "is_final", "type": "boolean", "nullable": true}
       ],
       "indexes": [
         {"columns": ["symbol", "candle_at"], "unique": true}

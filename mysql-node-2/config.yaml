@@ -115,5 +115,10 @@ users:
   - name: finsights_ai_ro
     host: "%"
     password_env: MYSQL_AI_RO_PASSWORD
-    database: finsights_news
-    privileges: [SELECT]
+    database_privileges:
+      - database: finsights_news
+        privileges: [SELECT]
+      - database: finsights_market_data
+        privileges: [SELECT]
+      - database: finsights_market
+        privileges: [SELECT]

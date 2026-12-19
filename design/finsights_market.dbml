@@ -51,6 +51,10 @@ Table market_indices {
   exchange varchar(20)
   volume bigint
   quoted_at datetime(3)
+  family_code varchar(32)
+  index_kind varchar(24)
+  market_scope varchar(24)
+  collection_status varchar(24)
 }
 
 Table market_index_candles {
@@ -64,6 +68,25 @@ Table market_index_candles {
   change_percent decimal(12,6)
   volume bigint
   turnover decimal(30,2)
+  previous_close_points decimal(20,6)
+  advances_count int
+  unchanged_count int
+  declines_count int
+  ceiling_count int
+  floor_count int
+  total_constituents int
+  total_trade_count bigint
+  matched_volume bigint
+  matched_value_vnd decimal(30,2)
+  put_through_volume bigint
+  put_through_value_vnd decimal(30,2)
+  foreign_buy_volume bigint
+  foreign_sell_volume bigint
+  foreign_buy_value_vnd decimal(30,2)
+  foreign_sell_value_vnd decimal(30,2)
+  source_url text
+  data_quality varchar(24)
+  is_final boolean
   Indexes {
     (symbol, candle_at) [unique]
   }
